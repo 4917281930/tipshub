@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tips Hub — Lưu Trữ Kiến Thức & Trải Nghiệm</title>
+  <meta name="description" content="Trang lưu trữ các tips, mẹo vặt, và kiến thức ngắn gọn về công nghệ, AI, code, crypto và đời sống.">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="logo-3d-wrapper">
+      <div class="logo-3d">
+        <div class="face front">T</div>
+        <div class="face back">T</div>
+        <div class="face left">T</div>
+        <div class="face right">T</div>
+        <div class="face top">T</div>
+        <div class="face bottom">T</div>
+      </div>
+    </div>
+    <div class="bounce-text">
+      <span style="--i:1">T</span>
+      <span style="--i:2">i</span>
+      <span style="--i:3">p</span>
+      <span style="--i:4">s</span>
+      <span style="--i:5">&nbsp;</span>
+      <span style="--i:6">H</span>
+      <span style="--i:7">u</span>
+      <span style="--i:8">b</span>
+      <span style="--i:9">&nbsp;</span>
+      <span style="--i:10">b</span>
+      <span style="--i:11">y</span>
+      <span style="--i:12">&nbsp;</span>
+      <span style="--i:13">@</span>
+      <span style="--i:14">4</span>
+      <span style="--i:15">2</span>
+      <span style="--i:16">9</span>
+      <span style="--i:17">9</span>
+      <span style="--i:18">9</span>
+      <span style="--i:19">9</span>
+      <span style="--i:20">g</span>
+      <span style="--i:21">r</span>
+      <span style="--i:22">o</span>
+      <span style="--i:23">u</span>
+      <span style="--i:24">p</span>
+    </div>
+  </div>
+
+  <script>
+    try {
+      const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+      if (document.referrer && document.referrer.includes('/tips/') && !isReload) {
+        const ls = document.getElementById('loading-screen');
+        if (ls) ls.style.display = 'none';
+      }
+    } catch (e) {}
+  </script>
+
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo-link" id="logo-home">
+        <div class="logo-icon">T</div>
+        <h1>Tips Hub</h1>
+      </a>
+      <div class="header-actions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="search-filter-section" aria-label="Tìm kiếm và Lọc">
+      <div class="search-box">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input type="text" id="search-input" placeholder="Tìm kiếm tips..." autocomplete="off">
+      </div>
+
+      <div class="categories-container">
+        <div class="categories-label">Chủ đề</div>
+        <div class="categories-list" id="categories-list">
+          <button class="category-pill active" data-category="">Tất cả</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tips-feed" aria-label="Danh sách tips">
+      <div class="tips-list" id="tips-container">
+        <div class="empty-state">
+          <p>Đang tải...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Tips Hub by <a href="https://x.com/429999group" target="_blank" rel="noopener noreferrer" class="footer-link-username">@429999group</a></p>
+    </div>
+  </footer>
+
+  <script src="/theme.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

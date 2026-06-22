@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết Tip — Tips Hub</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo-link" id="logo-home">
+        <div class="logo-icon">T</div>
+        <h1>Tips Hub</h1>
+      </a>
+      <div class="header-actions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin: 1.5rem 0 1.5rem 0;">
+      <a href="/" class="btn btn-secondary btn-sm">← Quay lại trang chủ</a>
+    </div>
+
+    <section id="tip-detail-content">
+      <div class="empty-state">
+        <p>Đang tải chi tiết...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Tips Hub by <a href="https://x.com/429999group" target="_blank" rel="noopener noreferrer" class="footer-link-username">@429999group</a></p>
+    </div>
+  </footer>
+
+  <script src="/theme.js"></script>
+  <script src="/detail.js"></script>
+</body>
+</html>

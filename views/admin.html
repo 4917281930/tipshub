@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Tips Hub</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo-link">
+        <div class="logo-icon">T</div>
+        <h1>Tips Hub</h1>
+      </a>
+      <div class="header-actions">
+        <button id="logout-btn" class="btn btn-secondary btn-sm">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="admin-toolbar" aria-label="Bảng quản lý">
+      <div class="admin-title">
+        <span>Quản lý Tips</span>
+        <span class="admin-badge">Admin</span>
+      </div>
+      <div class="admin-actions" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button id="btn-translate-all" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center;">
+          <svg style="width:1rem;height:1rem;margin-right:0.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5c-.313 1.567-.91 3.197-1.849 4.757M10.5 8.5a16.037 16.037 0 01-3.374-2.83"></path>
+          </svg>
+          Dịch tất cả chưa dịch
+        </button>
+        <button id="btn-create-tip" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center;">
+          <svg style="width:1rem;height:1rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Thêm Tip
+        </button>
+      </div>
+    </section>
+
+    <section class="search-filter-section" aria-label="Tìm kiếm và Lọc">
+      <div class="search-box">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input type="text" id="admin-search-input" placeholder="Tìm kiếm...">
+      </div>
+
+      <div class="categories-container">
+        <div class="categories-label">Lọc</div>
+        <div class="categories-list" id="admin-categories-list">
+          <button class="category-pill active" data-category="">Tất cả</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tips-feed" aria-label="Danh sách quản trị">
+      <div class="tips-list" id="admin-tips-container">
+        <div class="empty-state">
+          <p>Đang tải...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="tip-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Thêm Tip Mới</h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <form id="tip-form">
+        <input type="hidden" id="tip-id-input">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="tip-category-select">Chủ đề</label>
+            <div class="category-input-group">
+              <select id="tip-category-select" required></select>
+              <input type="text" id="tip-custom-category-input" placeholder="Tên chủ đề mới..." autocomplete="off">
+            </div>
+            <div class="category-translate-checkbox" style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+              <input type="checkbox" id="tip-translate-category-checkbox" style="width: auto; cursor: pointer;">
+              <label for="tip-translate-category-checkbox" style="margin: 0; cursor: pointer; font-size: 0.9rem; font-weight: normal;">Dịch category sang tiếng Anh</label>
+            </div>
+          </div>
+
+          <div id="modal-translation-status"></div>
+
+          <div class="modal-tabs">
+            <button type="button" class="modal-tab-btn active" data-tab="vi">Tiếng Việt</button>
+            <button type="button" class="modal-tab-btn" data-tab="en">English (EN)</button>
+          </div>
+
+          <div class="tab-pane active" id="pane-vi">
+            <div class="form-group">
+              <label for="tip-title-input">Tiêu đề (VI)</label>
+              <textarea id="tip-title-input" placeholder="Nhập tiêu đề..." required autocomplete="off"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="tip-content-input">Nội dung (VI)</label>
+              <textarea id="tip-content-input" placeholder="Viết nội dung tip..." required></textarea>
+            </div>
+          </div>
+
+          <div class="tab-pane" id="pane-en" style="display: none;">
+            <div class="form-group">
+              <label for="tip-title-en-input">Tiêu đề (EN)</label>
+              <textarea id="tip-title-en-input" placeholder="Bản dịch tiếng Anh (tự động dịch nếu để trống)..." autocomplete="off"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="tip-content-en-input">Nội dung (EN)</label>
+              <textarea id="tip-content-en-input" placeholder="Bản dịch tiếng Anh (tự động dịch nếu để trống)..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Huỷ</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-tip">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast-notification">
+    <span class="toast-message" id="toast-message-text">Thành công!</span>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Tips Hub by <a href="https://x.com/429999group" target="_blank" rel="noopener noreferrer" class="footer-link-username">@429999group</a></p>
+    </div>
+  </footer>
+
+  <script src="/theme.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

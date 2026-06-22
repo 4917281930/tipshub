@@ -1,0 +1,25 @@
+{
+  "name": "personal-tips-hub",
+  "version": "1.0.0",
+  "description": "A lightweight and premium personal tips hub using Node.js, Express, SQLite, and vanilla CSS/JS.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "tips",
+    "notes",
+    "sqlite",
+    "minimalist"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "otplib": "^13.4.1"
+  }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — Tips Hub</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo-link">
+        <div class="logo-icon">T</div>
+        <h1>Tips Hub</h1>
+      </a>
+      <a href="/" class="btn btn-secondary btn-sm">← Trang chủ</a>
+    </div>
+  </header>
+
+  <main class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-icon" style="margin:0 auto 0.75rem;width:2.25rem;height:2.25rem;font-size:1.2rem;">T</div>
+        <h2 id="login-title">Xác thực bảo mật</h2>
+        <p id="login-subtitle">Nhập mã xác thực 6 số từ Google Authenticator.</p>
+      </div>
+
+      <div class="login-error" id="login-error-msg">
+        <svg style="width:1.1rem;height:1.1rem;flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+        <span id="error-text">Mã xác thực không chính xác.</span>
+      </div>
+
+      <form id="totp-form">
+        <div class="form-group">
+          <label for="totp-input">Mã xác thực (6 số)</label>
+          <input type="text" id="totp-input" placeholder="000000" pattern="[0-9]{6}" inputmode="numeric" maxlength="6" required autofocus autocomplete="one-time-code">
+        </div>
+        <button type="submit" class="btn btn-primary login-btn" id="totp-submit-btn">Xác nhận</button>
+      </form>
+
+      <form id="login-form" style="display: none;">
+        <div class="form-group">
+          <label for="password-input">Mật khẩu</label>
+          <input type="password" id="password-input" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary login-btn" id="submit-btn">Đăng nhập</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Tips Hub by <a href="https://x.com/429999group" target="_blank" rel="noopener noreferrer" class="footer-link-username">@429999group</a></p>
+    </div>
+  </footer>
+
+  <script src="/theme.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>
